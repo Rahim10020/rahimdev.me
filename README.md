@@ -2,7 +2,7 @@
 
 A modern personal portfolio website built with Next.js, React, TypeScript, and Tailwind CSS. This project presents my work as a software developer, with a focus on clean interfaces, strong UX, polished animations, and a professional personal brand.
 
-Live site: https://rahim-ali-dev.vercel.app/
+> **This is my previous portfolio.** Its address, https://rahim-ali-dev.vercel.app/, now redirects to the new one: https://rahim-dev-me.vercel.app/ (redirects are in `next.config.ts`). Only `/resume.pdf` is still served from here.
 
 ## About
 
