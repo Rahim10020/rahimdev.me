@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const NEW_SITE_URL = "https://rahim-dev-me.vercel.app";
+
 const nextConfig: NextConfig = {
   // Configuration pour le déploiement sur Vercel
   output: 'standalone',
@@ -31,19 +33,32 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Le CV reste ouvrable par son lien, sans sortir dans les moteurs de recherche.
+      {
+        source: '/resume.pdf',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
     ];
   },
 
-  // Redirections si nécessaire
+  // Ce portfolio est remplacé par le nouveau (dépôt rahim.design) : chaque page
+  // y renvoie définitivement. L'ordre compte, la première règle qui correspond gagne.
   async redirects() {
-    return [
-      // Exemple: rediriger l'ancienne URL vers la nouvelle
-      // {
-      //   source: '/old-path',
-      //   destination: '/new-path',
-      //   permanent: true,
-      // },
+    const pages = [
+      { source: '/projects/focusly-work/:rest*', destination: '/projects/focusly' },
+      { source: '/projects/pixelpulse-blog/:rest*', destination: '/projects/pixelpulse' },
+      // Les autres projets n'ont pas de page sur le nouveau site.
+      { source: '/projects/:rest*', destination: '/projects' },
+      { source: '/sitemap.xml', destination: '/sitemap.xml' },
+      // Tout le reste va à l'accueil, sauf le CV et robots.txt, qui restent servis ici.
+      { source: '/:path((?!resume\\.pdf$|robots\\.txt$).*)', destination: '/' },
     ];
+
+    return pages.map(({ source, destination }) => ({
+      source,
+      destination: `${NEW_SITE_URL}${destination}`,
+      permanent: true,
+    }));
   },
 
   // Configuration expérimentale pour de meilleures performances
